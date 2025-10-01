@@ -1,0 +1,80 @@
+{{>layout/header}}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="signup-icon mb-3">
+                        <i class="fas fa-user-plus fa-4x text-primary"></i>
+                    </div>
+                    <h2 class="fw-bold">회원가입</h2>
+                    <p class="text-muted">새로운 계정을 만드세요</p>
+                </div>
+
+                <form action="/join" method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold">
+                            <i class="fas fa-user me-2 text-primary"></i>아이디
+                        </label>
+                        <input type="text" class="form-control" id="username" name="username"
+                               placeholder="아이디를 입력하세요" required>
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>4-20자의 영문, 숫자를 사용하세요
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-semibold">
+                            <i class="fas fa-lock me-2 text-primary"></i>비밀번호
+                        </label>
+                        <input type="password" class="form-control" id="password" name="password"
+                               placeholder="비밀번호를 입력하세요" required>
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>8자 이상의 영문, 숫자, 특수문자를 사용하세요
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="email" class="form-label fw-semibold">
+                            <i class="fas fa-envelope me-2 text-primary"></i>이메일
+                        </label>
+                        <input type="email" class="form-control" id="email" name="email"
+                               placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-check-circle me-2"></i>가입하기
+                        </button>
+                        <a href="/login-form" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>로그인 페이지로
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .signup-icon {
+        animation: bounceIn 1s ease;
+    }
+
+    @keyframes bounceIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.3);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+
+{{>layout/footer}}

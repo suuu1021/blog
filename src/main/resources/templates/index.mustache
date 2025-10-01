@@ -1,0 +1,117 @@
+{{> layout/header}}
+
+<div class="container p-5">
+    <!-- 헤더 섹션 -->
+    <div class="row mb-5">
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="fas fa-newspaper text-primary me-3"></i>게시글 목록
+            </h1>
+            <p class="text-muted">다양한 이야기를 공유하고 소통하세요</p>
+        </div>
+        <div class="col-md-4 text-end">
+            {{#sessionUser}}
+                <a href="/board/save-form" class="btn btn-primary btn-lg">
+                    <i class="fas fa-pen me-2"></i>글쓰기
+                </a>
+            {{/sessionUser}}
+        </div>
+    </div>
+
+    <!-- 게시글 카드 -->
+    {{#boardPage.content}}
+        <div class="card mb-4 post-card">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h4 class="card-title mb-0 flex-grow-1">
+                        <i class="fas fa-file-alt text-primary me-2"></i>{{title}}
+                    </h4>
+                </div>
+
+                <div class="d-flex align-items-center text-muted mb-3">
+                    <i class="fas fa-user me-2"></i>
+                    <span class="me-3">{{user.username}}</span>
+                    <i class="fas fa-clock me-2"></i>
+                    <span>{{time}}</span>
+                </div>
+
+                <a href="/board/{{id}}" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-right me-2"></i>자세히 보기
+                </a>
+            </div>
+        </div>
+    {{/boardPage.content}}
+
+    {{^boardPage.content}}
+        <div class="text-center mt-5 py-5">
+            <i class="fas fa-inbox fa-4x text-muted mb-4"></i>
+            <h5 class="text-muted">등록된 게시글이 없습니다</h5>
+            <p class="text-muted">첫 번째 게시글을 작성해보세요!</p>
+            {{#sessionUser}}
+                <a href="/board/save-form" class="btn btn-primary mt-3">
+                    <i class="fas fa-pen me-2"></i>글쓰기
+                </a>
+            {{/sessionUser}}
+        </div>
+    {{/boardPage.content}}
+
+    {{#pageLinks}}
+        {{#active}}
+            <nav class="mt-5">
+                <ul class="pagination justify-content-center">
+                    {{#previousPageNumber}}
+                        <li class="page-item">
+                            <a class="page-link" href="/?page={{previousPageNumber}}&size={{boardPage.size}}">
+                            <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                    {{/previousPageNumber}}
+                    {{^previousPageNumber}}
+                        <li class="page-item disabled">
+                    <span class="page-link">
+                        <i class="fas fa-chevron-left"></i>
+                    </span>
+                        </li>
+                    {{/previousPageNumber}}
+
+                    {{#pageLinks}}
+                        <li class="page-item {{#active}}active{{/active}}">
+                            <a class="page-link" href="/?page={{displayNumber}}&size={{boardPage.size}}">
+                            {{displayNumber}}
+                            </a>
+                        </li>
+                    {{/pageLinks}}
+
+                    {{#nextPageNumber}}
+                        <li class="page-item">
+                            <a class="page-link" href="/?page={{nextPageNumber}}&size={{boardPage.size}}">
+                            <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    {{/nextPageNumber}}
+                    {{^nextPageNumber}}
+                        <li class="page-item disabled">
+                    <span class="page-link">
+                        <i class="fas fa-chevron-right"></i>
+                    </span>
+                        </li>
+                    {{/nextPageNumber}}
+                </ul>
+            </nav>
+        {{/active}}
+    {{/pageLinks}}
+</div>
+
+<style>
+    .post-card {
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+
+    .post-card:hover {
+        border-left-color: #667eea;
+        transform: translateX(10px);
+    }
+</style>
+
+{{> layout/footer}}
