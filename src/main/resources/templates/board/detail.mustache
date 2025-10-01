@@ -2,6 +2,7 @@
 
 <div class="row justify-content-center mt-4">
     <div class="col-lg-10">
+        <!-- 게시글 카드 -->
         <div class="card border-0 shadow-lg mb-4">
             <div class="card-header bg-white border-0 py-4">
                 <h2 class="mb-0 fw-bold">
@@ -12,10 +13,10 @@
                 <div class="post-meta d-flex align-items-center mb-4 pb-4 border-bottom">
                     <div class="flex-grow-1">
                         <span class="badge bg-light text-dark me-2">
-                            <i class="fas fa-user me-2"></i>{{board.writerName}}
+                            <i class="fas fa-user me-2"></i>{{board.user.username}}
                         </span>
                         <span class="badge bg-light text-dark">
-                            <i class="fas fa-clock me-2"></i>{{board.time}}
+                            <i class="fas fa-clock me-2"></i>{{board.createdAt}}
                         </span>
                     </div>
                 </div>
@@ -30,7 +31,7 @@
                         <i class="fas fa-list me-2"></i>목록
                     </a>
                     {{#sessionUser}}
-                        {{#board.isBoardOwner}}
+                        {{#board.boardOwner}}
                             <div>
                                 <a href="/board/{{board.id}}/update-form" class="btn btn-warning me-2">
                                     <i class="fas fa-edit me-2"></i>수정
@@ -42,9 +43,84 @@
                                     </button>
                                 </form>
                             </div>
-                        {{/board.isBoardOwner}}
+                        {{/board.boardOwner}}
                     {{/sessionUser}}
                 </div>
+            </div>
+        </div>
+
+        <!-- 댓글 영역 -->
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-white border-0 py-3">
+                <h5 class="mb-0 fw-bold">
+                    <i class="fas fa-comments text-primary me-2"></i>댓글
+                </h5>
+            </div>
+
+            <!-- 댓글 작성 폼 (로그인 시) -->
+            {{#sessionUser}}
+                <div class="card-body border-bottom">
+                    <form action="/reply/save" method="post">
+                        <input type="hidden" name="boardId" value="{{board.id}}">
+                        <div class="mb-3">
+                        <textarea class="form-control" rows="3" name="comment"
+                                  placeholder="댓글을 입력하세요..." required></textarea>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>댓글 등록
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            {{/sessionUser}}
+
+            <!-- 비로그인 시 안내 -->
+            {{^sessionUser}}
+                <div class="card-body border-bottom text-center py-4">
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-lock me-2"></i>
+                        댓글을 작성하려면 <a href="/login-form" class="text-primary fw-bold">로그인</a>이 필요합니다.
+                    </p>
+                </div>
+            {{/sessionUser}}
+
+            <!-- 댓글 목록 -->
+            <div class="card-body p-0">
+                {{#replies}}
+                    <div class="comment-item p-4 border-bottom">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center mb-2">
+                                <span class="badge bg-primary me-2">
+                                    <i class="fas fa-user me-1"></i>{{username}}
+                                </span>
+                                    <small class="text-muted">{{createdAt}}</small>
+                                </div>
+                                <p class="mb-0" style="white-space: pre-wrap;">{{comment}}</p>
+                            </div>
+
+                            {{#replyOwner}}
+                                <form action="/reply/{{id}}/delete" method="post">
+                                    <input type="hidden" name="boardId" value="{{boardId}}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('댓글을 삭제하시겠습니까?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            {{/replyOwner}}
+                        </div>
+                    </div>
+                {{/replies}}
+
+                <!-- 댓글 없을 때 -->
+                {{^replies}}
+                    <div class="text-center py-5">
+                        <i class="fas fa-comment-slash text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3 mb-0">아직 댓글이 없습니다.</p>
+                        <p class="text-muted">첫 댓글을 작성해보세요!</p>
+                    </div>
+                {{/replies}}
             </div>
         </div>
     </div>
@@ -60,6 +136,15 @@
     .post-content {
         color: #333;
         padding: 1rem 0;
+    }
+
+    .comment-item:last-child {
+        border-bottom: none !important;
+    }
+
+    .comment-item:hover {
+        background-color: #f8f9fa;
+        transition: background-color 0.2s;
     }
 </style>
 

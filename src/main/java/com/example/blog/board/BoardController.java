@@ -111,7 +111,7 @@ public class BoardController {
     @GetMapping("/board/{id}")
     public String detail(@PathVariable(name = "id") Long id, Model model, HttpSession session) {
         User sessionUser = (User) session.getAttribute(Define.SESSION_USER);
-        Board board = boardService.findById(id);
+        Board board = boardService.findByIdWithReplies(id, sessionUser);
 
         if (sessionUser != null) {
             board.setBoardOwner(board.isBoardOwner(sessionUser.getId()));

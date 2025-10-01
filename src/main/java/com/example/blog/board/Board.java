@@ -1,6 +1,7 @@
 package com.example.blog.board;
 
 import com.example.blog._core.utils.MyDateUtil;
+import com.example.blog.reply.Reply;
 import com.example.blog.user.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -10,6 +11,8 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
 
 @Builder
 @AllArgsConstructor
@@ -52,4 +55,8 @@ public class Board {
     public String getWriterName() {
         return this.getUser().getUsername();
     }
+
+    @OrderBy("id DESC")
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "board", cascade = CascadeType.REMOVE)
+    List<Reply> replies = new ArrayList<>();
 }
